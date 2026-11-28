@@ -23,6 +23,7 @@ export const GeminiExecutor: NodeExecutor<geminiData> = async ({
   context,
   step,
   workflowId,
+  userId,
 }) => {
   const ch = geminiChannel({ workflowId });
   await step.realtime.publish(`gemini-loading-${nodeId}`, ch.status, {
@@ -68,7 +69,7 @@ export const GeminiExecutor: NodeExecutor<geminiData> = async ({
 
   const credential = await step.run(`get-credential-${nodeId}`, () => {
     return prisma.credential.findUnique({
-      where: { id: data.credentialId },
+      where: { id: data.credentialId, userId },
     });
   });
 
