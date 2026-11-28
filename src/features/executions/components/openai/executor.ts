@@ -23,6 +23,7 @@ export const OpenaiExecutor: NodeExecutor<OpenaiData> = async ({
   context,
   step,
   workflowId,
+  userId,
 }) => {
   const ch = openaiChannel({ workflowId });
   await step.realtime.publish(`openai-loading-${nodeId}`, ch.status, {
@@ -68,7 +69,7 @@ export const OpenaiExecutor: NodeExecutor<OpenaiData> = async ({
 
   const credential = await step.run(`get-credential-${nodeId}`, () => {
     return prisma.credential.findUnique({
-      where: { id: data.credentialId },
+      where: { id: data.credentialId, userId },
     });
   });
 

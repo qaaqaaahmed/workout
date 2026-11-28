@@ -9,9 +9,9 @@ HandleBars.registerHelper("json", (context) =>
 );
 
 type httpRequestData = {
-  variableName: string;
-  endpoint: string;
-  method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+  variableName?: string;
+  endpoint?: string;
+  method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   body?: string;
 };
 
@@ -58,7 +58,7 @@ export const HttpRequestExecutor: NodeExecutor<httpRequestData> = async ({
   }
   try {
     const result = await step.run("http-request", async () => {
-      const method = data.method;
+      const method = data.method || "GET";
       endpoint = HandleBars.compile(endpoint, { noEscape: true })(context);
 
       const options: KyOptions = { method, retry: 0 };

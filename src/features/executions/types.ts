@@ -9,6 +9,7 @@ export interface NodeExecutorParams<TData = Record<string, unknown>> {
   context: WorkflowContext;
   step: StepTools;
   workflowId: string;
+  userId: string;
 }
 
 export type NodeExecutor<TData = Record<string, unknown>> = (

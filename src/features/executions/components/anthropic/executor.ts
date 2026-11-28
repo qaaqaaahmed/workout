@@ -23,6 +23,7 @@ export const AnthropicExecutor: NodeExecutor<AnthropicData> = async ({
   context,
   step,
   workflowId,
+  userId,
 }) => {
   const ch = anthropicChannel({ workflowId });
   await step.realtime.publish(`anthropic-loading-${nodeId}`, ch.status, {
@@ -71,7 +72,7 @@ export const AnthropicExecutor: NodeExecutor<AnthropicData> = async ({
 
   const credential = await step.run(`get-credential-${nodeId}`, () => {
     return prisma.credential.findUnique({
-      where: { id: data.credentialId },
+      where: { id: data.credentialId, userId },
     });
   });
 
